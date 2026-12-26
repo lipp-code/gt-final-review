@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="博弈论期末复习：15章手写笔记精讲、分章节刷题、3套全真模拟与收藏本">
+  <title>博弈论 · 期末冲刺作战室</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#10283e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>G</span><i>×</i><span>T</span></div>
+        <div><b>博弈研究所</b><small>GAME THEORY · FINAL LAB</small></div>
+      </div>
+      <div class="side-label">复习工作台</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn" data-view="map"><span class="nav-ico">⌘</span><span><b>知识结构图</b><small>大模块展开细分知识点</small></span></button>
+        <button class="nav-btn" data-view="summary"><span class="nav-ico">Σ</span><span><b>考前知识点汇总</b><small>清单·简答库·计算库</small></span></button>
+        <button class="nav-btn" data-view="review"><span class="nav-ico">▤</span><span><b>期末复习资料</b><small>15 章 · 零基础精讲</small></span></button>
+        <button class="nav-btn" data-view="practice"><span class="nav-ico">✎</span><span><b>章节刷题</b><small>作答即出答案与解析</small></span></button>
+        <button class="nav-btn" data-view="mock"><span class="nav-ico">◷</span><span><b>期末模拟题</b><small>3 套 × 100 分</small></span></button>
+        <button class="nav-btn" data-view="fav"><span class="nav-ico">★</span><span><b>我的收藏本</b><small>错题与好题随手收</small></span></button>
+        <em class="nav-count fav-count zero">0</em>
+      </nav>
+      <div class="side-dash">
+        <div class="dash-head"><span>掌握进度</span><b id="sideMastery">0/15</b></div>
+        <div class="bar"><i id="sideMasteryBar"></i></div>
+        <div class="dash-foot"><span>已作答</span><b id="sideAnswered">0</b><span>题</span></div>
+      </div>
+      <div class="side-quote"><span>“</span><p>策略不是猜对方会怎样，<br>而是想清楚：<br><b>他也在猜你。</b></p></div>
+      <div class="side-account"><span id="sideUser">本地模式</span><button id="logoutBtn" type="button" hidden>退出登录</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="打开菜单">☰</button>
+        <div><span class="top-kicker">FINAL SPRINT / 2026</span><h1 id="topTitle">期末复习资料</h1></div>
+        <div class="top-pill"><span class="pulse"></span>手写笔记识别版</div>
+      </header>
+
+      <section id="view-review" class="view active">
+        <div class="hero review-hero">
+          <div class="hero-copy"><span class="kicker light">15 份讲义 · 132 页手写笔记核对</span><h2>博弈论期末系统复习</h2><p>按课程顺序建立完整知识框架：先讲清概念和直觉，再给出定义、公式推导、比较表与图形，最后用例题检验。每章都区分“基础必会”和“深入题型”。</p><div class="hero-tags"><span>① 理解概念</span><span>② 掌握推导</span><span>③ 看懂图表</span><span>④ 练习综合题</span></div></div>
+        </div>
+        <div class="section-head"><div><span class="kicker">SYLLABUS</span><h2>章节目录</h2></div><span class="hint">点击上方章节栏展开选择 · 顺序与原 PDF 一致</span></div>
+        <div class="review-layout">
+          <aside id="chapterTabs" class="chapter-accordion" aria-label="章节目录"></aside>
+          <div id="material" class="material"></div>
+        </div>
+      </section>
+
+      <section id="view-map" class="view">
+        <div class="page-intro"><div><span class="kicker">KNOWLEDGE MAP</span><h2>知识结构图</h2><p>先看 4 个大模块，再点击展开到章节与细分知识点。每一行都是一条“模型假设 → 均衡工具 → 典型应用”的学习路径。</p></div><div class="intro-stamp">图</div></div>
+        <div id="mapContent" class="map-content"></div>
+      </section>
+
+      <section id="view-summary" class="view">
+        <div class="page-intro"><div><span class="kicker">FINAL CHECKLIST</span><h2>考前知识点汇总</h2><p>考前最后一遍：先过重点概念清单，再背简答题高频框架，最后复盘计算题模型与公式。</p></div><div class="intro-stamp star-stamp">终</div></div>
+        <div id="summaryContent" class="summary-content"></div>
+      </section>
+
+      <section id="view-practice" class="view">
+        <div class="page-intro"><div><span class="kicker">PRACTICE MAKES PAYOFF</span><h2>学完一章，就打穿一章</h2><p>选择章节和题型。判断、单选点选项立即判分；简答、计算先写下思路，再揭晓参考答案。</p></div><div class="intro-stamp">刷<br>题</div></div>
+        <div id="practiceFilters" class="practice-filters"></div>
+        <article id="practiceCard" class="question-card"></article>
+      </section>
+
+      <section id="view-mock" class="view">
+        <div id="mockHome" class="active"></div>
+        <div id="mockWorkspace" class="mock-workspace"></div>
+      </section>
+
+      <section id="view-fav" class="view">
+        <div class="page-intro"><div><span class="kicker">YOUR PLAYBOOK</span><h2>我的收藏本</h2><p>每道题都标清所属章节和知识点；考前只看这一本，也能快速找回手感。</p></div><div class="intro-stamp star-stamp">★</div></div>
+        <div id="favContent"></div>
+      </section>
+    </main>
+  </div>
+  <button id="aiFloatBtn" class="ai-float-btn" type="button" aria-label="打开AI知识助教">✦<span>问 AI</span></button>
+  <section id="aiFloat" class="ai-float" aria-label="AI知识助教">
+    <header><div><b>AI 知识助教</b><small>课程笔记＋题库检索</small></div><button id="aiFloatClose" type="button" aria-label="收起">×</button></header>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="quick-questions"><button data-action="ask-quick">严格占优和弱占优的区别</button><button data-action="ask-quick">混合策略为什么让对手无差异</button><button data-action="ask-quick">古诺反应函数怎么联立</button></div>
+    <div class="chat-composer"><div id="imagePreview" class="image-preview"></div><textarea id="assistantInput" placeholder="输入问题，或直接 Ctrl+V 粘贴截图…"></textarea><div class="composer-actions"><label class="upload-btn">＋ 图片<input id="assistantImage" type="file" accept="image/*"></label><button id="assistantSend" class="btn btn-primary">发送</button></div></div>
+  </section>
+  <div id="authGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-brand"><div class="brand-mark"><span>G</span><i>×</i><span>T</span></div><span>博弈研究所 · 学习账户</span></div>
+      <h2 id="loginTitle">登录后同步学习进度</h2>
+      <p>首次登录后，页面进入本浏览器保存的会话；勾选“记住我”可 30 天内直接进入。手机、平板与电脑使用同一账户登录即可读取服务器保存的进度。</p>
+      <label>账号<input id="loginUser" name="username" type="text" autocomplete="username" value="ppp666" required></label>
+      <label>密码<input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required></label>
+      <label class="remember"><input id="loginRemember" type="checkbox" checked><span>记住登录状态，下次直接进入（密码由浏览器密码管理器记住）</span></label>
+      <div id="loginError" class="login-error" role="alert"></div>
+      <button id="loginBtn" class="btn btn-primary" type="submit">登录并进入学习</button>
+      <small>账号由任课/管理员提供。学习记录只保存在本机服务器的账户目录中。</small>
+    </form>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/content.js"></script>
+  <script src="assets/deep.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
